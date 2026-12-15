@@ -485,26 +485,7 @@ button,
 }
 
 /* Download CV — olive as the primary CTA colour */
-.nav-cv {
-  font-family: var(--f-body);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  padding: .55rem 1.35rem;
-  border: 1.5px solid var(--olive-d);
-  border-radius: var(--r-s);
-  color: var(--olive-d);
-  background: var(--olive-pale);
-  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
-}
 
-.nav-cv:hover {
-  background: var(--olive-d);
-  border-color: var(--olive-d);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(17, 17, 17, .22);
-}
 
 .hbg {
   display: none;
@@ -643,8 +624,7 @@ button,
 }
 
 @media (max-width: 900px) {
-  .nav-links,
-  .nav-cv {
+  .nav-links {
     display: none;
   }
 
@@ -875,54 +855,12 @@ button,
   animation: fadeUp .4s var(--ease) .8s forwards;
 }
 
-.hero-stats {
-  display: flex;
-  gap: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--peach-dim);
-  opacity: 0;
-  animation: fadeUp .4s var(--ease) .95s forwards;
-}
 
-.hero-stats > div {
-  position: relative;
-}
 
-.hero-stats > div + div::before {
-  content: '';
-  position: absolute;
-  left: -1.25rem;
-  top: 10%;
-  height: 80%;
-  width: 1px;
-  background: var(--border);
-}
 
-.hstat-n {
-  display: block;
-  font-family: var(--f-display);
-  font-size: 2.5rem;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--peach-d);
-  line-height: 1;
-}
 
 /* Middle stat — olive accent for visual rhythm */
-.hero-stats > div:nth-child(2) .hstat-n {
-  color: var(--olive-d);
-}
 
-.hstat-l {
-  font-family: var(--f-body);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--muted);
-  margin-top: 4px;
-  display: block;
-}
 
 .photo-frame {
   position: relative;
@@ -3236,18 +3174,13 @@ button,
 }
 
 /* One accent: it marks the primary action, links and focus */
-.hstat-n, .sh-title em { color: var(--text); }
 .tag-p, .tag-m, .tag-o { background: transparent; border-color: var(--line); color: var(--text-2); }
-.nav-cv { background: transparent; color: var(--text); border-color: var(--text); }
-.nav-cv:hover { background: var(--text); color: #fff; }
 .btn-plum:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: none; }
 .btn-outline:hover { background: var(--surface); }
 .btn-berry { background: var(--accent); color: #fff; border-color: var(--accent); }
 .btn-berry:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .chat-toggle { background: var(--text); box-shadow: none; }
 .photo-label { color: var(--accent); }
-.cc-badge { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-bg); }
-.cc-badge-dot { background: var(--ok); }
 .proj-card, .proj-card:hover { box-shadow: none; }
 
 .cform-input:focus-visible, .chat-input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -3267,12 +3200,51 @@ button,
 h1, h2, h3, .sh-title, .hero-name { text-wrap: balance; }
 p, .sk-item { text-wrap: pretty; }
 .about-body, .proj-desc { max-width: 65ch; }
-.hstat-n, .edu-yr { font-variant-numeric: tabular-nums; }
 
 /* Tap targets */
 .car-btn, .chat-close, .hbg { width: 44px; height: 44px; }
-.nav-cv, .btn-ghost, .cert-pdf-badge, .cform-reset { display: inline-flex; align-items: center; min-height: 44px; }
+.btn-ghost, .cert-pdf-badge, .cform-reset { display: inline-flex; align-items: center; min-height: 44px; }
 .sug { min-height: 44px; padding: .5rem 1rem; }
 .car-dots { gap: 0; }
 .car-dot { position: relative; width: 6px; height: 6px; margin: 0 9px; }
 .car-dot::after { content: ""; position: absolute; inset: -9px; }
+
+/* ═══ LAYOUT + MOBILE PASS ═══════════════════════════════════ */
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.btn { min-height: 44px; }
+
+/* Hero: the two actions sit side by side at every width */
+.hero-cta { flex-direction: row; align-items: stretch; flex-wrap: nowrap; gap: .75rem; margin-bottom: 0; }
+
+/* Certifications: six cards, so 3 / 2 / 1 columns with no orphan */
+.cert-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr; gap: 1rem; } }
+
+@media (max-width: 900px) {
+  :root { --nav-h: 64px; }
+  .hero-left { padding: 2.5rem 1.5rem 1.5rem; }
+  .hero-right { min-height: 0; padding: 1.5rem 1.5rem 3.5rem; }
+  .hero-name { font-size: clamp(3rem, 15vw, 4.5rem); margin-bottom: 1rem; }
+  .hero-summary { margin-bottom: 1.75rem; }
+  .hbg { margin-right: -10px; }
+  .mob { width: min(280px, 85vw); }
+  .mob-a { min-height: 48px; font-size: 1rem; }
+}
+
+@media (max-width: 640px) {
+  .sec { padding-block: 4rem; }
+  .sh { margin-bottom: 2.5rem; }
+  .contact-sec { padding-block: 4rem 3rem; }
+  .contact-grid { gap: 1rem; margin-bottom: 3rem; }
+  .nav-logo { font-size: 1.2rem; }
+  .hero-cta .btn { flex: 1 1 0; justify-content: center; padding-inline: 1rem; white-space: nowrap; }
+  .proj-scroll { scroll-snap-type: x proximity; scroll-padding-inline: 1.5rem; overscroll-behavior-x: contain; }
+  .proj-card { scroll-snap-align: start; }
+  .cert-card { padding: 1.25rem; }
+  .cv-strip .btn { width: 100%; justify-content: center; }
+  #chat-bubble { bottom: 1rem; right: 1rem; }
+  .chat-toggle { position: relative; padding: .875rem; }
+  .chat-toggle-label { display: none; }
+}
+@media (max-width: 359px) { .hero-cta { flex-wrap: wrap; } }
